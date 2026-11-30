@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tense Markers B1 — Practice Lab</title>
+<link rel="icon" type="image/png" href="favicon.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.07);
+    }
+
+    .fade-in {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hl-marker {
+      background: linear-gradient(120deg, rgba(99, 102, 241, 0.14) 0%, rgba(168, 85, 247, 0.14) 100%);
+      color: #4338ca;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.45rem;
+      font-weight: 700;
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      white-space: nowrap;
+    }
+
+    .hl-mistake {
+      background: rgba(244, 63, 94, 0.12);
+      color: #be123c;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.45rem;
+      font-weight: 700;
+      text-decoration: underline wavy #f43f5e;
+      text-underline-offset: 3px;
+    }
+
+    .hl-fixed {
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.45rem;
+      font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    /* Confetti pieces */
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall 2.4s ease-out forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Soft Minimalist Mesh Gradient Background -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-28 -left-28 w-96 h-96 rounded-full bg-gradient-to-br from-indigo-200/45 to-purple-200/45 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-28 w-96 h-96 rounded-full bg-gradient-to-br from-cyan-200/40 to-sky-200/40 blur-3xl"></div>
+    <div class="absolute -bottom-28 left-1/3 w-96 h-96 rounded-full bg-gradient-to-br from-rose-200/35 to-amber-100/40 blur-3xl"></div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-cyan-500 text-white flex items-center justify-center font-display font-extrabold text-sm shadow-sm shrink-0">
+          B1
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display font-extrabold text-slate-900 text-sm sm:text-base truncate">
+            Tense Markers B1 — Practice Lab
+          </h1>
+          <p class="text-xs text-slate-500 truncate">60 interactive sentences • 6 fun challenges</p>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <!-- Live Score Pill -->
+        <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-100">
+          <span class="text-sm">⭐</span>
+          <span id="global-score-text" class="text-xs sm:text-sm font-display font-extrabold text-indigo-800">0 / 60 Correct</span>
+        </div>
+
+        <!-- Cheat Sheet Button -->
+        <button
+          id="btn-open-cheatsheet"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm active:scale-95"
+        >
+          <span>📖</span>
+          <span>Tense Cheat Sheet</span>
+        </button>
+
+        <!-- Reset All Button -->
+        <button
+          id="btn-open-reset-all"
+          class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-700 text-xs font-semibold transition active:scale-95"
+          title="Reset all 6 exercises"
+        >
+          Reset All
+        </button>
+      </div>
+    </div>
+
+    <!-- Overall Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-100">
+      <div id="global-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- 6 Exercise Navigation Tabs/Cards -->
+    <section aria-label="Exercises">
+      <div id="exercise-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3"></div>
+    </section>
+
+    <!-- Active Exercise Area -->
+    <section id="exercise-container" class="w-full"></section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-8 py-6 border-t border-slate-200/70 bg-white/60 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Your progress is saved automatically in your browser.</p>
+      <p class="font-medium text-slate-600">Tip: Stuck on a sentence? Click <span class="font-bold text-amber-700">💡 Hint</span> or open the <span class="font-bold text-indigo-700">📖 Tense Cheat Sheet</span>!</p>
+    </div>
+  </footer>
+
+  <!-- TENSE CHEAT SHEET MODAL -->
+  <div id="cheatsheet-modal" class="fixed inset-0 z-50 hidden">
+    <div id="cheatsheet-backdrop" class="absolute inset-0 bg-slate-900/45 backdrop-blur-sm"></div>
+    <div class="absolute inset-3 sm:inset-6 md:inset-10 max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between gap-4 bg-gradient-to-r from-indigo-50/80 via-purple-50/70 to-cyan-50/70">
+        <div>
+          <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-900">📖 B1 Tense Cheat Sheet</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Quick formulas and key time markers for all 8 B1 tenses</p>
+        </div>
+        <button id="btn-close-cheatsheet" class="p-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 transition active:scale-95" aria-label="Close cheat sheet">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="cheatsheet-body" class="flex-1 overflow-y-auto p-5 sm:p-6 grid sm:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- RESET ALL CONFIRMATION MODAL (No confirm() used!) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="reset-backdrop" class="absolute inset-0 bg-slate-900/45 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">🔄</div>
+      <div>
+        <h3 class="font-display font-extrabold text-lg text-slate-900">Reset all progress?</h3>
+        <p class="text-sm text-slate-600 mt-1">This will clear your answers and scores across all 6 exercises so you can start fresh.</p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="btn-cancel-reset" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+          Cancel
+        </button>
+        <button id="btn-confirm-reset" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm shadow-sm transition active:scale-95">
+          Yes, Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CHEAT SHEET DATA (8 B1 TENSES)
+    // =========================================================================
+    const CHEAT_SHEET_DATA = [
+      {
+        name: 'Present Simple',
+        badge: 'bg-indigo-100 text-indigo-700',
+        formula: 'S + V1 (he/she/it: + s/es) | do/does + not + V1',
+        use: 'Habits, daily routines, facts, timetables.',
+        markers: 'always, usually, often, sometimes, never, every day/Friday, on Mondays, twice a week'
+      },
+      {
+        name: 'Present Continuous',
+        badge: 'bg-violet-100 text-violet-700',
+        formula: 'S + am / is / are + V-ing',
+        use: 'Happening right now, temporary actions, fixed future plans, annoying habits (always).',
+        markers: 'now, right now, at the moment, Look!, Listen!, these days, tonight, tomorrow (arranged)'
+      },
+      {
+        name: 'Past Simple',
+        badge: 'bg-cyan-100 text-cyan-800',
+        formula: 'S + V2 (V-ed) | did + not + V1',
+        use: 'Finished actions at a specific time in the past.',
+        markers: 'yesterday, last week/night/summer, ... ago, in 2021, when I was younger'
+      },
+      {
+        name: 'Past Continuous',
+        badge: 'bg-sky-100 text-sky-800',
+        formula: 'S + was / were + V-ing',
+        use: 'Action in progress at an exact past time, or a long action interrupted by a short one.',
+        markers: 'at 7 PM yesterday, while, when (interruption), all evening, from 4 to 6 yesterday'
+      },
+      {
+        name: 'Present Perfect',
+        badge: 'bg-emerald-100 text-emerald-800',
+        formula: 'S + have / has + V3 (V-ed)',
+        use: 'Past action with a result NOW, life experience, or unfinished time.',
+        markers: 'just, already, yet, ever, never, since, for, recently, so far, today/this morning (unfinished)'
+      },
+      {
+        name: 'Present Perfect Continuous',
+        badge: 'bg-teal-100 text-teal-800',
+        formula: 'S + have / has + been + V-ing',
+        use: 'Long active process from the past until now (focus on HOW LONG or visible result).',
+        markers: 'for (2 hours), since (morning), how long, all day/morning, lately'
+      },
+      {
+        name: 'Past Perfect',
+        badge: 'bg-blue-100 text-blue-800',
+        formula: 'S + had + V3 (V-ed)',
+        use: 'The "earlier past" — happened BEFORE another past action.',
+        markers: 'by the time, before, after, already/just (with a past verb), by 5 PM yesterday'
+      },
+      {
+        name: 'Future (will / be going to)',
+        badge: 'bg-rose-100 text-rose-700',
+        formula: 'S + will + V1 | S + am/is/are + going to + V1',
+        use: 'WILL: guesses (I think), promises, quick decisions. GOING TO: plans & clear signs.',
+        markers: 'tomorrow, next week/summer, in 2 days, soon, I think, probably, I promise'
+      }
+    ];
+
+    // =========================================================================
+    // 2. ALL 6 EXERCISES (60 SENTENCES TOTAL)
+    // =========================================================================
+    const EXERCISES = [
+      // -----------------------------------------------------------------------
+      // EXERCISE 1: Spot the Marker & Choose the Verb (Multiple Choice)
+      // -----------------------------------------------------------------------
+      {
+        id: 'ex1',
+        num: 1,
+        icon: '🎯',
+        shortTitle: 'Spot the Marker',
+        title: 'Exercise 1: Spot the Marker & Choose the Verb',
+        subtitle: 'Find the time marker in each sentence and pick the matching verb form.',
+        type: 'mcq',
+        gradient: 'from-indigo-500 to-purple-500',
+        questions: [
+          {
+            prompt: 'Our football team ___ in the park <span class="hl-marker">every Friday</span>.',
+            options: ['trains', 'is training', 'has trained', 'trained'],
+            correct: 0,
+            hint: 'Look at "every Friday" — it is a regular weekly habit! Use Present Simple (S + V1 + s).',
+            explanation: '"Every Friday" signals a regular routine, so we use Present Simple: trains.'
+          },
+          {
+            prompt: 'Shh! My puppy ___ on my skateboard <span class="hl-marker">right now</span>.',
+            options: ['sleeps', 'is sleeping', 'slept', 'has slept'],
+            correct: 1,
+            hint: '"Right now" means it is happening at this exact second. Use Present Continuous (am/is/are + V-ing).',
+            explanation: '"Right now" shows an action in progress at this moment, so we use Present Continuous: is sleeping.'
+          },
+          {
+            prompt: 'We ___ a cool space movie at the cinema <span class="hl-marker">two days ago</span>.',
+            options: ['have watched', 'watch', 'watched', 'were watching'],
+            correct: 2,
+            hint: '"Two days ago" is a finished time in the past. Use Past Simple (S + V2/V-ed).',
+            explanation: '"Ago" always points to a finished past time, so we use Past Simple: watched.'
+          },
+          {
+            prompt: 'What ___ you ___ <span class="hl-marker">at 7 PM yesterday</span>? I called you twice!',
+            options: ['did / do', 'were / doing', 'have / done', 'are / doing'],
+            correct: 1,
+            hint: '"At 7 PM yesterday" is an exact clock time in the past. Use Past Continuous (was/were + V-ing).',
+            explanation: 'An exact clock time in the past shows an action in progress: Past Continuous (were doing).'
+          },
+          {
+            prompt: 'Yum! Mia ___ <span class="hl-marker">just</span> ___ fresh chocolate cupcakes.',
+            options: ['has / baked', 'is / baking', 'baked', 'had / baked'],
+            correct: 0,
+            hint: '"Just" (with no past verb around) means a very recent action with a result now. Use Present Perfect (have/has + V3).',
+            explanation: '"Just" connects a very recent action to right now, so we use Present Perfect: has just baked.'
+          },
+          {
+            prompt: 'Leo ___ Minecraft <span class="hl-marker">for two hours</span>, and he still wants to build more!',
+            options: ['plays', 'played', 'has been playing', 'is playing'],
+            correct: 2,
+            hint: 'He started 2 hours ago and is STILL playing! Focus on duration → Present Perfect Continuous (have/has + been + V-ing).',
+            explanation: 'An active process that started in the past and is still continuing uses Present Perfect Continuous: has been playing.'
+          },
+          {
+            prompt: 'We ___ already ___ our backpacks <span class="hl-marker">before the school bus arrived</span>.',
+            options: ['have / packed', 'had / packed', 'were / packing', 'packed'],
+            correct: 1,
+            hint: 'Two past actions! Packing happened FIRST, before the bus arrived. Use Past Perfect (had + V3).',
+            explanation: 'To show an action happened earlier than another past action ("arrived"), use Past Perfect: had packed.'
+          },
+          {
+            prompt: 'My family ___ to Spain for our holiday <span class="hl-marker">next summer</span>. We already planned it!',
+            options: ['is going to fly', 'flew', 'has flown', 'flies'],
+            correct: 0,
+            hint: '"Next summer" + a plan that is already decided! Use "be going to + V1".',
+            explanation: 'For a future plan that you have already decided, we use "be going to": is going to fly.'
+          },
+          {
+            prompt: 'I ___ <span class="hl-marker">never</span> ___ a real shooting star in the sky.',
+            options: ['am / seeing', 'have / seen', 'did / see', 'was / seeing'],
+            correct: 1,
+            hint: 'This is about life experience up to today! Use Present Perfect (have/has + never + V3).',
+            explanation: '"Never" for life experience up to now takes Present Perfect: have never seen.'
+          },
+          {
+            prompt: '<span class="hl-marker">Look!</span> That boy ___ a giant flip on his skateboard!',
+            options: ['does', 'did', 'is doing', 'has done'],
+            correct: 2,
+            hint: '"Look!" tells you to watch something happening right in front of you. Use Present Continuous.',
+            explanation: 'Exclamations like "Look!" point to an action happening right now, so use Present Continuous: is doing.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 2: Pick the Right Time Marker (Multiple Choice)
+      // -----------------------------------------------------------------------
+      {
+        id: 'ex2',
+        num: 2,
+        icon: '🧩',
+        shortTitle: 'Pick the Marker',
+        title: 'Exercise 2: Pick the Right Time Marker',
+        subtitle: 'Read the verb tense carefully and choose the time marker that fits.',
+        type: 'mcq',
+        gradient: 'from-cyan-500 to-blue-500',
+        questions: [
+          {
+            prompt: 'I have had my pet hamster ___ 2023.',
+            options: ['for', 'since', 'ago', 'last'],
+            correct: 1,
+            hint: '2023 is a STARTING POINT in time, not a length of time.',
+            explanation: 'We use "since" with a starting point (since 2023), and "for" with a length of time.'
+          },
+          {
+            prompt: 'Have you finished the new Roblox level ___?',
+            options: ['already', 'just', 'yet', 'ago'],
+            correct: 2,
+            hint: 'Look at the question mark and the blank at the VERY END of the sentence!',
+            explanation: '"Yet" goes at the end of Present Perfect questions and negative sentences.'
+          },
+          {
+            prompt: '___ we were walking to school, it suddenly started to snow.',
+            options: ['While', 'During', 'Ago', 'Since'],
+            correct: 0,
+            hint: 'Which word goes right before a long Past Continuous action ("we were walking")?',
+            explanation: '"While" introduces a long background action in Past Continuous.'
+          },
+          {
+            prompt: 'My sister usually listens to pop music, but she is practicing the guitar ___.',
+            options: ['every day', 'at the moment', 'yesterday', 'twice a week'],
+            correct: 1,
+            hint: 'The second verb is Present Continuous ("is practicing") — it’s happening now!',
+            explanation: '"At the moment" matches Present Continuous for an action happening right now.'
+          },
+          {
+            prompt: '___ we arrived at the stadium, the match had already started.',
+            options: ['Last week', 'By the time', 'Right now', 'For'],
+            correct: 1,
+            hint: 'Look at the Past Perfect verb ("had already started"). Which marker connects two past moments?',
+            explanation: '"By the time" is a classic Past Perfect marker showing Action 1 finished before Action 2.'
+          },
+          {
+            prompt: 'My best friend moved to a new house three months ___.',
+            options: ['since', 'for', 'ago', 'before'],
+            correct: 2,
+            hint: 'The verb is Past Simple ("moved"), and the blank comes AFTER "three months".',
+            explanation: '"Ago" always comes after a period of time with Past Simple (three months ago).'
+          },
+          {
+            prompt: 'We have been waiting for the pizza delivery ___ forty minutes!',
+            options: ['since', 'for', 'yet', 'already'],
+            correct: 1,
+            hint: '"Forty minutes" is a LENGTH of time (duration), not a starting point.',
+            explanation: 'We use "for" with a length of time (for forty minutes).'
+          },
+          {
+            prompt: 'I ___ brush my teeth before I go to bed.',
+            options: ['always', 'at the moment', 'yesterday', 'yet'],
+            correct: 0,
+            hint: 'The verb is Present Simple ("brush"), showing a 100% daily habit.',
+            explanation: '"Always" goes before the main verb in Present Simple for everyday habits.'
+          },
+          {
+            prompt: 'Don’t worry! I promise I will help you with your science poster ___.',
+            options: ['yesterday', 'tomorrow', 'two days ago', 'last night'],
+            correct: 1,
+            hint: '"Will help" is a future verb — pick the future time marker!',
+            explanation: '"Tomorrow" refers to the future and matches "will help".'
+          },
+          {
+            prompt: 'I haven’t seen my cousin ___ last summer.',
+            options: ['for', 'ago', 'since', 'while'],
+            correct: 2,
+            hint: '"Last summer" is the starting point of the time period up to now (Present Perfect).',
+            explanation: 'With Present Perfect, "since" introduces the starting point (since last summer).'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 3: Chameleon Markers! (Multiple Choice)
+      // -----------------------------------------------------------------------
+      {
+        id: 'ex3',
+        num: 3,
+        icon: '🦎',
+        shortTitle: 'Chameleon Markers',
+        title: 'Exercise 3: Chameleon Markers!',
+        subtitle: 'These tricky markers live in MORE than one tense. Read the whole context to choose!',
+        type: 'mcq',
+        gradient: 'from-rose-500 to-amber-500',
+        questions: [
+          {
+            prompt: 'Ugh! My little brother ___ <span class="hl-marker">always</span> ___ my controller without asking! 😤',
+            options: ['always takes', 'is always taking', 'has always taken'],
+            correct: 1,
+            hint: 'Chameleon "always"! Check the speaker’s feeling: "Ugh!" and 😤 show annoyance/a complaint.',
+            explanation: 'When "always" expresses an annoying habit, we use Present Continuous: is always taking.'
+          },
+          {
+            prompt: 'We ___ in Krakow <span class="hl-marker">for</span> two years, and then we moved to Poznan.',
+            options: ['lived', 'have lived', 'have been living'],
+            correct: 0,
+            hint: 'Chameleon "for"! Read the second half: "then we moved". Is living in Krakow finished?',
+            explanation: 'Because they moved away, the 2-year period is completely finished → Past Simple: lived.'
+          },
+          {
+            prompt: '(It is 9:30 AM) I ___ already ___ two glasses of orange juice <span class="hl-marker">this morning</span>.',
+            options: ['drank', 'have / drunk', 'was drinking'],
+            correct: 1,
+            hint: 'Chameleon "this morning"! Look at the clock: 9:30 AM means the morning is NOT over yet.',
+            explanation: 'Because "this morning" is still unfinished at 9:30 AM, we use Present Perfect: have drunk.'
+          },
+          {
+            prompt: '(It is 8:30 PM) I ___ my bus <span class="hl-marker">this morning</span> and arrived late to school.',
+            options: ['have missed', 'missed', 'am missing'],
+            correct: 1,
+            hint: 'Chameleon "this morning"! It is 8:30 PM now, so this morning is completely finished.',
+            explanation: 'At 8:30 PM, "this morning" is over, so we use Past Simple: missed.'
+          },
+          {
+            prompt: '<span class="hl-marker">When</span> the school bell rang, all the students ___ out of the classroom.',
+            options: ['were running', 'ran', 'had run'],
+            correct: 1,
+            hint: 'Chameleon "when"! Think of the order: first the bell rang, and right after that they ran out.',
+            explanation: 'For two short past actions happening one right after the other, use Past Simple + Past Simple: ran.'
+          },
+          {
+            prompt: 'I ___ a rocket ship in my sketchbook <span class="hl-marker">when</span> my cat jumped onto the desk.',
+            options: ['drew', 'was drawing', 'have drawn'],
+            correct: 1,
+            hint: 'Chameleon "when"! Drawing was a long background action interrupted by the cat jumping.',
+            explanation: 'A long past action interrupted by a short action uses Past Continuous: was drawing.'
+          },
+          {
+            prompt: 'Before our trip to the mountains last winter, I ___ <span class="hl-marker">never</span> ___ real snow.',
+            options: ['have / seen', 'had / seen', 'never saw'],
+            correct: 1,
+            hint: 'Chameleon "never"! Notice the past anchor: "Before our trip last winter".',
+            explanation: 'Life experience BEFORE a past moment ("last winter") uses Past Perfect: had never seen.'
+          },
+          {
+            prompt: 'I ___ my best friend Noah <span class="hl-marker">since</span> we were six years old.',
+            options: ['have been knowing', 'have known', 'knew'],
+            correct: 1,
+            hint: 'Chameleon "since"! Careful: "know" is a STATE verb — it does NOT take -ing!',
+            explanation: 'Still true now + state verb "know" (no -ing) → Present Perfect: have known.'
+          },
+          {
+            prompt: 'When I got home yesterday, my mom ___ <span class="hl-marker">already</span> ___ dinner.',
+            options: ['has / cooked', 'had / cooked', 'is / cooking'],
+            correct: 1,
+            hint: 'Chameleon "already"! Spot the past verb "got home yesterday" — dinner was cooked BEFORE that.',
+            explanation: 'With a past anchor ("got home yesterday"), "already" uses Past Perfect: had already cooked.'
+          },
+          {
+            prompt: 'My cat ___ <span class="hl-marker">always</span> ___ on my warm laptop when I study. It’s so cute!',
+            options: ['always sits', 'is always sitting', 'has always sat'],
+            correct: 0,
+            hint: 'Chameleon "always"! The speaker thinks it is cute — it’s a normal, happy habit, not a complaint.',
+            explanation: 'A normal, neutral or happy everyday habit uses Present Simple: always sits.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 4: Type the Verb (Text Input)
+      // -----------------------------------------------------------------------
+      {
+        id: 'ex4',
+        num: 4,
+        icon: '⌨️',
+        shortTitle: 'Type the Verb',
+        title: 'Exercise 4: Type the Verb',
+        subtitle: 'Type the correct verb form in the box and press Enter or click Check.',
+        type: 'input',
+        gradient: 'from-emerald-500 to-teal-500',
+        questions: [
+          {
+            before: 'Maya',
+            verb: 'play',
+            after: 'Minecraft <span class="hl-marker">for three hours</span>, and she is still playing!',
+            answers: ['has been playing', "'s been playing"],
+            hint: 'She started 3 hours ago and is STILL playing! Use Present Perfect Continuous: has + been + V-ing.',
+            explanation: 'Ongoing duration up to now takes Present Perfect Continuous: has been playing.'
+          },
+          {
+            before: 'We',
+            verb: 'not / go',
+            after: 'to the skatepark <span class="hl-marker">yesterday</span> because it was raining.',
+            answers: ["didn't go", 'did not go'],
+            hint: '"Yesterday" = Past Simple negative. Use didn’t + base verb (V1).',
+            explanation: 'Finished past time ("yesterday") in the negative uses Past Simple: didn’t go / did not go.'
+          },
+          {
+            before: 'Look at those dark clouds! It',
+            verb: 'rain',
+            after: '<span class="hl-marker">soon</span>.',
+            answers: ['is going to rain', "'s going to rain"],
+            hint: 'There is a clear sign right now (dark clouds)! Use "be going to + V1".',
+            explanation: 'When you see clear evidence of the future, use "be going to": is going to rain.'
+          },
+          {
+            before: 'I',
+            verb: 'not / see',
+            after: 'the new Spider-Man movie <span class="hl-marker">yet</span>.',
+            answers: ["haven't seen", 'have not seen'],
+            hint: '"Yet" at the end of a negative sentence = Present Perfect (haven’t + V3). V3 of "see" is "seen".',
+            explanation: '"Yet" in a negative sentence takes Present Perfect: haven’t seen / have not seen.'
+          },
+          {
+            before: 'At 8 PM <span class="hl-marker">last night</span>, my dad',
+            verb: 'cook',
+            after: 'pasta in the kitchen.',
+            answers: ['was cooking'],
+            hint: 'An exact clock time in the past ("at 8 PM last night") → Past Continuous (was/were + V-ing).',
+            explanation: 'An action in progress at a specific past time uses Past Continuous: was cooking.'
+          },
+          {
+            before: 'My dog',
+            verb: 'love',
+            after: 'chasing tennis balls <span class="hl-marker">every morning</span>.',
+            answers: ['loves'],
+            hint: '"Every morning" = Present Simple! Don’t forget to add -s for "my dog" (it).',
+            explanation: 'Regular daily habit with a singular subject (my dog) takes Present Simple + s: loves.'
+          },
+          {
+            before: 'By the time we reached the bakery, they',
+            verb: 'sell',
+            after: 'all the chocolate donuts.',
+            answers: ['had sold'],
+            hint: '"By the time we reached" (past) → selling happened FIRST! Use Past Perfect (had + V3 of sell = sold).',
+            explanation: 'An action finished before another past event uses Past Perfect: had sold.'
+          },
+          {
+            before: 'I think our school team',
+            verb: 'win',
+            after: 'the tournament <span class="hl-marker">next week</span>!',
+            answers: ['will win', "'ll win"],
+            hint: '"I think" + future prediction = will + V1.',
+            explanation: 'Predictions with "I think" use Future Simple: will win.'
+          },
+          {
+            before: 'Listen! Someone',
+            verb: 'play',
+            after: 'the drums in the music room <span class="hl-marker">right now</span>.',
+            answers: ['is playing', "'s playing"],
+            hint: '"Listen!" and "right now" = Present Continuous (is + V-ing).',
+            explanation: 'Happening at this exact moment uses Present Continuous: is playing.'
+          },
+          {
+            before: 'Liam',
+            verb: 'just / finish',
+            after: 'building his giant Lego spaceship!',
+            answers: ['has just finished', "'s just finished"],
+            hint: '"Just" goes BETWEEN has and V3! Present Perfect: has + just + finished.',
+            explanation: 'A very recent action with a result now uses Present Perfect: has just finished.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 5: Tense Detective — Fix the Mistake
+      // -----------------------------------------------------------------------
+      {
+        id: 'ex5',
+        num: 5,
+        icon: '🕵️',
+        shortTitle: 'Fix the Mistake',
+        title: 'Exercise 5: Tense Detective — Fix the Mistake',
+        subtitle: 'Each sentence has ONE highlighted mistake. Pick the right fix to repair it!',
+        type: 'fix',
+        gradient: 'from-violet-500 to-fuchsia-500',
+        questions: [
+          {
+            before: 'I',
+            mistake: 'am living',
+            after: 'in this town <span class="hl-marker">since 2019</span>.',
+            options: ['have lived', 'lived', 'live'],
+            correct: 0,
+            hint: '"Since 2019" connects the past to right now. Do NOT use Present Continuous with "since"!',
+            explanation: 'With "since 2019", we use Present Perfect (have lived) or Present Perfect Continuous.'
+          },
+          {
+            before: '<span class="hl-marker">Yesterday</span>, Leo',
+            mistake: 'has lost',
+            after: 'his favorite blue backpack.',
+            options: ['loses', 'lost', 'is losing'],
+            correct: 1,
+            hint: '"Yesterday" is a finished past time — Present Perfect cannot be used with "yesterday"!',
+            explanation: 'A specific finished past time ("yesterday") always takes Past Simple: lost.'
+          },
+          {
+            before: 'My sister',
+            mistake: 'is going',
+            after: 'to swimming club <span class="hl-marker">twice a week</span>.',
+            options: ['goes', 'went', 'has gone'],
+            correct: 0,
+            hint: '"Twice a week" is a regular routine, not something happening only right now.',
+            explanation: 'Regular habits ("twice a week") use Present Simple: goes.'
+          },
+          {
+            before: 'I have been waiting for you',
+            mistake: 'since',
+            after: 'thirty minutes!',
+            options: ['ago', 'for', 'yet'],
+            correct: 1,
+            hint: '"Thirty minutes" is a LENGTH of time, not a starting clock time.',
+            explanation: 'Use "for" with a period/length of time (for thirty minutes), and "since" with a start point.'
+          },
+          {
+            before: 'Did you',
+            mistake: 'went',
+            after: 'to the new science museum <span class="hl-marker">last weekend</span>?',
+            options: ['go', 'going', 'gone'],
+            correct: 0,
+            hint: 'After "Did" in a Past Simple question, the main verb goes back to its base form (V1)!',
+            explanation: 'In Past Simple questions, "Did" already shows the past, so use base verb V1: Did you go?'
+          },
+          {
+            before: 'I',
+            mistake: 'have already finished',
+            after: 'my homework <span class="hl-marker">before</span> dinner started yesterday.',
+            options: ['had already finished', 'am already finishing', 'already finish'],
+            correct: 0,
+            hint: 'Look at "before dinner started yesterday" — that’s in the PAST, so use the "earlier past"!',
+            explanation: 'An action completed before another past action ("started") needs Past Perfect: had already finished.'
+          },
+          {
+            before: 'She hasn’t opened her birthday present',
+            mistake: 'already',
+            after: '.',
+            options: ['just', 'yet', 'ago'],
+            correct: 1,
+            hint: 'This is a NEGATIVE Present Perfect sentence with the marker at the very end.',
+            explanation: 'In negative Present Perfect sentences, we use "yet" at the end (not "already").'
+          },
+          {
+            before: 'I',
+            mistake: 'am knowing',
+            after: 'all the cheat codes in this game <span class="hl-marker">now</span>.',
+            options: ['know', 'knew', 'have been knowing'],
+            correct: 0,
+            hint: '"Know" is a state verb! Even with "now", state verbs do not take -ing.',
+            explanation: 'State verbs like "know" use Present Simple instead of Present Continuous: I know.'
+          },
+          {
+            before: '<span class="hl-marker">While</span> I',
+            mistake: 'played',
+            after: 'football, I hurt my ankle.',
+            options: ['was playing', 'have played', 'am playing'],
+            correct: 0,
+            hint: '"While" introduces the longer background action that was interrupted!',
+            explanation: 'After "while" for a background action in the past, use Past Continuous: was playing.'
+          },
+          {
+            before: 'We will visit our grandparents',
+            mistake: 'in next week',
+            after: '.',
+            options: ['next week', 'at next week', 'on next week'],
+            correct: 0,
+            hint: 'Remember the rule for "next" and "last": never put "in", "on", or "at" before them!',
+            explanation: 'We simply say "next week" with no preposition before "next".'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // EXERCISE 6: Boss Level — Adventure Story (Inline Input + Word Bank Mode)
+      // -----------------------------------------------------------------------
+      {
+        id: 'ex6',
+        num: 6,
+        icon: '🏆',
+        shortTitle: 'Boss Level Story',
+        title: 'Exercise 6: Boss Level — The Mystery of the Missing Skateboard',
+        subtitle: 'Complete this crazy Saturday adventure story using all 8 B1 tenses! Need help? Turn on Word Bank Mode.',
+        type: 'story',
+        gradient: 'from-amber-500 via-rose-500 to-indigo-600',
+        questions: [
+          {
+            before: 'Every Saturday morning, Sam',
+            verb: 'ride',
+            after: 'his red skateboard to the park <span class="hl-marker">at 9 AM</span>.',
+            answers: ['rides'],
+            hint: '"Every Saturday morning" = a regular weekly habit → Present Simple (add -s for Sam).',
+            explanation: 'Weekly routines take Present Simple: rides.'
+          },
+          {
+            before: 'However, <span class="hl-marker">last Saturday</span>, something strange',
+            verb: 'happen',
+            after: 'when he opened the garage door.',
+            answers: ['happened'],
+            hint: '"Last Saturday" is a finished time in the past → Past Simple (V-ed).',
+            explanation: '"Last Saturday" takes Past Simple: happened.'
+          },
+          {
+            before: 'His skateboard was gone! Someone',
+            verb: 'already / take',
+            after: 'it <span class="hl-marker">before</span> he woke up.',
+            answers: ['had already taken'],
+            hint: 'It was taken BEFORE he woke up (earlier past!) → Past Perfect (had + already + V3 of take = taken).',
+            explanation: 'An action that happened before another past action ("woke up") uses Past Perfect: had already taken.'
+          },
+          {
+            before: '<span class="hl-marker">While</span> Sam',
+            verb: 'look',
+            after: 'for clues in the garden, his dog Max started barking loudly.',
+            answers: ['was looking'],
+            hint: '"While" introduces a long background action interrupted by Max barking → Past Continuous.',
+            explanation: 'Long past action interrupted by a short one uses Past Continuous: was looking.'
+          },
+          {
+            before: 'Sam followed Max to the backyard. "<span class="hl-marker">Look!</span> My little sister Mia',
+            verb: 'paint',
+            after: 'stars on my skateboard!" he shouted.',
+            answers: ['is painting', "'s painting"],
+            hint: '"Look!" means it is happening right in front of his eyes → Present Continuous.',
+            explanation: 'Happening right now ("Look!") takes Present Continuous: is painting.'
+          },
+          {
+            before: '"Surprise!" laughed Mia. "I',
+            verb: 'work',
+            after: 'on this cool space design <span class="hl-marker">for two hours</span>!"',
+            answers: ['have been working', "'ve been working"],
+            hint: 'She started 2 hours ago and is still working on it now → Present Perfect Continuous.',
+            explanation: 'Focus on how long an active process has lasted until now uses Present Perfect Continuous: have been working.'
+          },
+          {
+            before: 'Sam smiled. "Whoa! I',
+            verb: 'never / see',
+            after: 'such an awesome skateboard in my life!"',
+            answers: ['have never seen', "'ve never seen"],
+            hint: 'Life experience up to today ("in my life") → Present Perfect (have + never + V3 of see = seen).',
+            explanation: 'Life experience with "never" takes Present Perfect: have never seen.'
+          },
+          {
+            before: '"Thanks! Wait — the paint isn’t dry <span class="hl-marker">yet</span>, so I',
+            verb: 'not / finish',
+            after: 'the last rocket," Mia said.',
+            answers: ["haven't finished", 'have not finished'],
+            hint: 'Negative sentence + "yet" → Present Perfect (haven’t + V3).',
+            explanation: 'An unfinished action with "yet" uses Present Perfect: haven’t finished.'
+          },
+          {
+            before: '"No problem! I think the paint',
+            verb: 'dry',
+            after: '<span class="hl-marker">in an hour</span>," Sam replied.',
+            answers: ['will dry', "'ll dry"],
+            hint: '"I think" + "in an hour" (future guess) → Future Simple (will + V1).',
+            explanation: 'A future prediction with "I think" uses will: will dry.'
+          },
+          {
+            before: 'Now Sam is super excited because he',
+            verb: 'show',
+            after: 'his new space skateboard to all his friends <span class="hl-marker">tomorrow</span>!',
+            answers: ['is going to show', "'s going to show", 'is showing', "'s showing"],
+            hint: 'This is his definite plan for tomorrow! Use "is going to show" (or "is showing").',
+            explanation: 'For a future plan ("tomorrow"), we use "be going to": is going to show (or Present Continuous: is showing).'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'tense_markers_b1_practice_lab_v1';
+
+    let state = {
+      activeExIndex: 0,
+      // answers[exId][qIdx] = { value, isCorrect, attempts, revealed }
+      answers: {},
+      // hints[exId][qIdx] = true/false
+      hints: {},
+      wordBankMode: false,
+      celebrated: {} // { exId: true }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = {
+              activeExIndex: typeof parsed.activeExIndex === 'number' ? parsed.activeExIndex : 0,
+              answers: parsed.answers || {},
+              hints: parsed.hints || {},
+              wordBankMode: !!parsed.wordBankMode,
+              celebrated: parsed.celebrated || {}
+            };
+          }
+        }
+      } catch (err) {
+        // Ignore storage errors gracefully
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // Ignore storage errors gracefully
+      }
+    }
+
+    function getAnswerRecord(exId, qIdx) {
+      return state.answers[exId] ? state.answers[exId][qIdx] : undefined;
+    }
+
+    function setAnswerRecord(exId, qIdx, record) {
+      if (!state.answers[exId]) state.answers[exId] = {};
+      state.answers[exId][qIdx] = record;
+      saveState();
+    }
+
+    function isHintOpen(exId, qIdx) {
+      return !!(state.hints[exId] && state.hints[exId][qIdx]);
+    }
+
+    function toggleHint(exId, qIdx) {
+      if (!state.hints[exId]) state.hints[exId] = {};
+      state.hints[exId][qIdx] = !state.hints[exId][qIdx];
+      saveState();
+      renderExercise();
+    }
+
+    // Normalize user text input for flexible, fair checking
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function getExerciseStats(ex) {
+      const exAns = state.answers[ex.id] || {};
+      let answered = 0;
+      let correct = 0;
+      for (let i = 0; i < ex.questions.length; i++) {
+        const rec = exAns[i];
+        if (rec && rec.finalized) {
+          answered++;
+          if (rec.isCorrect) correct++;
+        }
+      }
+      return { answered, correct, total: ex.questions.length };
+    }
+
+    function getGlobalStats() {
+      let totalCorrect = 0;
+      let totalAnswered = 0;
+      let totalQuestions = 0;
+      EXERCISES.forEach((ex) => {
+        const s = getExerciseStats(ex);
+        totalCorrect += s.correct;
+        totalAnswered += s.answered;
+        totalQuestions += s.total;
+      });
+      return { totalCorrect, totalAnswered, totalQuestions };
+    }
+
+    // =========================================================================
+    // 4. CONFETTI CELEBRATION
+    // =========================================================================
+    function launchConfetti() {
+      const colors = ['#6366f1', '#a855f7', '#06b6d4', '#10b981', '#f43f5e', '#f59e0b'];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = (Math.random() * 0.6) + 's';
+        piece.style.width = (7 + Math.random() * 6) + 'px';
+        piece.style.height = (7 + Math.random() * 6) + 'px';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3100);
+      }
+    }
+
+    function checkCelebration(ex) {
+      const stats = getExerciseStats(ex);
+      if (stats.answered === stats.total && stats.correct >= 8 && !state.celebrated[ex.id]) {
+        state.celebrated[ex.id] = true;
+        saveState();
+        launchConfetti();
+      }
+    }
+
+    // =========================================================================
+    // 5. ANSWER HANDLERS
+    // =========================================================================
+    window.selectOption = function (exId, qIdx, optIdx) {
+      const ex = EXERCISES.find((e) => e.id === exId);
+      const q = ex.questions[qIdx];
+      const existing = getAnswerRecord(exId, qIdx);
+      if (existing && existing.finalized) return;
+
+      const isCorrect = optIdx === q.correct;
+      setAnswerRecord(exId, qIdx, {
+        value: optIdx,
+        isCorrect,
+        finalized: true
+      });
+      checkCelebration(ex);
+      renderAll();
+    };
+
+    window.checkTypedAnswer = function (exId, qIdx) {
+      const ex = EXERCISES.find((e) => e.id === exId);
+      const q = ex.questions[qIdx];
+      const inputEl = document.getElementById(`input-${exId}-${qIdx}`);
+      if (!inputEl) return;
+
+      const rawVal = inputEl.value;
+      const cleaned = normalizeText(rawVal);
+      if (!cleaned) {
+        inputEl.focus();
+        return;
+      }
+
+      const isCorrect = q.answers.some((ans) => normalizeText(ans) === cleaned);
+      const prev = getAnswerRecord(exId, qIdx) || { attempts: 0 };
+
+      setAnswerRecord(exId, qIdx, {
+        value: rawVal.trim(),
+        isCorrect,
+        attempts: (prev.attempts || 0) + 1,
+        finalized: isCorrect,
+        revealed: false
+      });
+
+      if (isCorrect) {
+        checkCelebration(ex);
+      }
+      renderAll();
+    };
+
+    window.revealTypedAnswer = function (exId, qIdx) {
+      const ex = EXERCISES.find((e) => e.id === exId);
+      const q = ex.questions[qIdx];
+      const prev = getAnswerRecord(exId, qIdx) || { attempts: 1 };
+
+      setAnswerRecord(exId, qIdx, {
+        value: q.answers[0],
+        isCorrect: false,
+        attempts: prev.attempts || 1,
+        finalized: true,
+        revealed: true
+      });
+      renderAll();
+    };
+
+    window.fillFromWordBank = function (exId, word) {
+      const ex = EXERCISES.find((e) => e.id === exId);
+      // Fill the first unanswered input in Exercise 6
+      for (let i = 0; i < ex.questions.length; i++) {
+        const rec = getAnswerRecord(exId, i);
+        if (!rec || !rec.finalized) {
+          const inputEl = document.getElementById(`input-${exId}-${i}`);
+          if (inputEl) {
+            inputEl.value = word;
+            inputEl.focus();
+            break;
+          }
+        }
+      }
+    };
+
+    window.toggleWordBank = function () {
+      state.wordBankMode = !state.wordBankMode;
+      saveState();
+      renderExercise();
+    };
+
+    window.switchExercise = function (idx) {
+      state.activeExIndex = idx;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.resetCurrentExercise = function (exId) {
+      delete state.answers[exId];
+      delete state.hints[exId];
+      delete state.celebrated[exId];
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.handleToggleHint = function (exId, qIdx) {
+      toggleHint(exId, qIdx);
+    };
+
+    // =========================================================================
+    // 6. RENDERERS
+    // =========================================================================
+    function renderHeaderStats() {
+      const { totalCorrect, totalAnswered, totalQuestions } = getGlobalStats();
+      document.getElementById('global-score-text').textContent = `${totalCorrect} / ${totalQuestions} Correct`;
+      const pct = Math.round((totalAnswered / totalQuestions) * 100);
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById('exercise-tabs');
+      tabsEl.innerHTML = EXERCISES.map((ex, idx) => {
+        const isActive = idx === state.activeExIndex;
+        const stats = getExerciseStats(ex);
+        const isDone = stats.answered === stats.total;
+
+        return `
+          <button
+            onclick="switchExercise(${idx})"
+            class="text-left p-3 sm:p-3.5 rounded-2xl border transition active:scale-95 flex flex-col justify-between gap-2 ${
+              isActive
+                ? `bg-gradient-to-br ${ex.gradient} text-white border-transparent shadow-md`
+                : 'glass-card hover:bg-white text-slate-700 border-white/90 hover:shadow-md'
+            }"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-lg">${ex.icon}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                isActive
+                  ? 'bg-white/20 text-white'
+                  : isDone
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : 'bg-slate-100 text-slate-600'
+              }">
+                ${stats.answered}/${stats.total}
+              </span>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-white/80' : 'text-slate-400'}">Ex ${ex.num}</div>
+              <div class="font-display font-bold text-xs sm:text-sm leading-tight truncate">${ex.shortTitle}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHintBlock(exId, qIdx, hintText) {
+      const open = isHintOpen(exId, qIdx);
+      return `
+        <div class="flex items-center justify-end">
+          <button
+            onclick="handleToggleHint('${exId}', ${qIdx})"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition active:scale-95 ${
+              open
+                ? 'bg-amber-100 border-amber-300 text-amber-900'
+                : 'bg-amber-50/80 hover:bg-amber-100 border-amber-200/80 text-amber-800'
+            }"
+          >
+            <span>💡</span>
+            <span>${open ? 'Hide Hint' : 'Hint'}</span>
+          </button>
+        </div>
+        ${open ? `
+          <div class="mt-2.5 rounded-xl bg-amber-50 border border-amber-200/90 px-3.5 py-2.5 text-xs sm:text-sm text-amber-950 fade-in">
+            <strong class="font-bold">Hint:</strong> ${hintText}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderMcqCard(ex, q, qIdx) {
+      const rec = getAnswerRecord(ex.id, qIdx);
+      const isFinal = !!(rec && rec.finalized);
+
+      const optionsHtml = q.options.map((opt, oIdx) => {
+        let style = 'bg-white hover:bg-indigo-50/80 border-slate-200 text-slate-800';
+        if (isFinal) {
+          if (oIdx === q.correct) {
+            style = 'bg-emerald-50 border-emerald-400 text-emerald-900 ring-2 ring-emerald-200';
+          } else if (oIdx === rec.value && !rec.isCorrect) {
+            style = 'bg-rose-50 border-rose-400 text-rose-900';
+          } else {
+            style = 'bg-slate-50 border-slate-200 text-slate-400';
+          }
+        }
+        return `
+          <button
+            onclick="selectOption('${ex.id}', ${qIdx}, ${oIdx})"
+            ${isFinal ? 'disabled' : ''}
+            class="px-4 py-2.5 rounded-xl border font-semibold text-sm transition text-left ${style} ${!isFinal ? 'active:scale-95 cursor-pointer' : 'cursor-default'}"
+          >
+            ${opt}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="glass-card rounded-3xl p-5 fade-in">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-start gap-3 flex-1 min-w-[220px]">
+              <span class="w-7 h-7 rounded-lg bg-slate-900 text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${qIdx + 1}</span>
+              <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">${q.prompt}</p>
+            </div>
+            <div class="shrink-0">
+              <button
+                onclick="handleToggleHint('${ex.id}', ${qIdx})"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition active:scale-95 ${
+                  isHintOpen(ex.id, qIdx)
+                    ? 'bg-amber-100 border-amber-300 text-amber-900'
+                    : 'bg-amber-50/80 hover:bg-amber-100 border-amber-200/80 text-amber-800'
+                }"
+              >
+                <span>💡</span>
+                <span>${isHintOpen(ex.id, qIdx) ? 'Hide Hint' : 'Hint'}</span>
+              </button>
+            </div>
+          </div>
+
+          ${isHintOpen(ex.id, qIdx) ? `
+            <div class="mb-3 rounded-xl bg-amber-50 border border-amber-200/90 px-3.5 py-2.5 text-xs sm:text-sm text-amber-950 fade-in">
+              <strong class="font-bold">Hint:</strong> ${q.hint}
+            </div>
+          ` : ''}
+
+          <div class="grid sm:grid-cols-${q.options.length === 4 ? '4' : '3'} gap-2.5">
+            ${optionsHtml}
+          </div>
+
+          ${isFinal ? `
+            <div class="mt-3 rounded-xl p-3.5 text-xs sm:text-sm fade-in ${rec.isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
+              <strong>${rec.isCorrect ? '✅ Correct!' : '❌ Not quite!'}</strong> ${q.explanation}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderFixCard(ex, q, qIdx) {
+      const rec = getAnswerRecord(ex.id, qIdx);
+      const isFinal = !!(rec && rec.finalized);
+
+      const sentenceDisplay = isFinal
+        ? `${q.before} <span class="hl-fixed">${q.options[q.correct]}</span> ${q.after}`
+        : `${q.before} <span class="hl-mistake">${q.mistake}</span> ${q.after}`;
+
+      const optionsHtml = q.options.map((opt, oIdx) => {
+        let style = 'bg-white hover:bg-violet-50/80 border-slate-200 text-slate-800';
+        if (isFinal) {
+          if (oIdx === q.correct) {
+            style = 'bg-emerald-50 border-emerald-400 text-emerald-900 ring-2 ring-emerald-200';
+          } else if (oIdx === rec.value && !rec.isCorrect) {
+            style = 'bg-rose-50 border-rose-400 text-rose-900';
+          } else {
+            style = 'bg-slate-50 border-slate-200 text-slate-400';
+          }
+        }
+        return `
+          <button
+            onclick="selectOption('${ex.id}', ${qIdx}, ${oIdx})"
+            ${isFinal ? 'disabled' : ''}
+            class="px-4 py-2.5 rounded-xl border font-semibold text-sm transition text-left ${style} ${!isFinal ? 'active:scale-95 cursor-pointer' : 'cursor-default'}"
+          >
+            ${opt}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="glass-card rounded-3xl p-5 fade-in">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-start gap-3 flex-1 min-w-[220px]">
+              <span class="w-7 h-7 rounded-lg bg-slate-900 text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${qIdx + 1}</span>
+              <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">${sentenceDisplay}</p>
+            </div>
+            <button
+              onclick="handleToggleHint('${ex.id}', ${qIdx})"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition active:scale-95 shrink-0 ${
+                isHintOpen(ex.id, qIdx)
+                  ? 'bg-amber-100 border-amber-300 text-amber-900'
+                  : 'bg-amber-50/80 hover:bg-amber-100 border-amber-200/80 text-amber-800'
+              }"
+            >
+              <span>💡</span>
+              <span>${isHintOpen(ex.id, qIdx) ? 'Hide Hint' : 'Hint'}</span>
+            </button>
+          </div>
+
+          ${isHintOpen(ex.id, qIdx) ? `
+            <div class="mb-3 rounded-xl bg-amber-50 border border-amber-200/90 px-3.5 py-2.5 text-xs sm:text-sm text-amber-950 fade-in">
+              <strong class="font-bold">Hint:</strong> ${q.hint}
+            </div>
+          ` : ''}
+
+          <div class="grid sm:grid-cols-3 gap-2.5">
+            ${optionsHtml}
+          </div>
+
+          ${isFinal ? `
+            <div class="mt-3 rounded-xl p-3.5 text-xs sm:text-sm fade-in ${rec.isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
+              <strong>${rec.isCorrect ? '✅ Fixed it!' : '❌ Not quite!'}</strong> ${q.explanation}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderInputCard(ex, q, qIdx) {
+      const rec = getAnswerRecord(ex.id, qIdx);
+      const isFinal = !!(rec && rec.finalized);
+      const hasWrongAttempt = !!(rec && !rec.isCorrect && !rec.finalized);
+      const inputVal = rec ? rec.value : '';
+
+      let inputBorder = 'border-slate-300 focus:border-indigo-500 focus:ring-indigo-200 bg-white';
+      if (isFinal && rec.isCorrect) {
+        inputBorder = 'border-emerald-400 bg-emerald-50 text-emerald-900 font-bold';
+      } else if (isFinal && rec.revealed) {
+        inputBorder = 'border-amber-400 bg-amber-50 text-amber-900 font-bold';
+      } else if (hasWrongAttempt) {
+        inputBorder = 'border-rose-400 bg-rose-50/50 text-rose-900';
+      }
+
+      return `
+        <div class="glass-card rounded-3xl p-5 fade-in">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-start gap-3 flex-1 min-w-[240px]">
+              <span class="w-7 h-7 rounded-lg bg-slate-900 text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${qIdx + 1}</span>
+              <div class="text-sm sm:text-base font-semibold text-slate-800 leading-loose">
+                <span>${q.before}</span>
+                <input
+                  id="input-${ex.id}-${qIdx}"
+                  type="text"
+                  value="${inputVal.replace(/"/g, '&quot;')}"
+                  ${isFinal ? 'disabled' : ''}
+                  placeholder="${q.verb}"
+                  onkeydown="if(event.key === 'Enter'){ checkTypedAnswer('${ex.id}', ${qIdx}); }"
+                  class="inline-block w-44 sm:w-52 mx-1.5 px-3 py-1 rounded-xl border-2 text-sm sm:text-base outline-none focus:ring-2 transition ${inputBorder}"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md mr-1">(${q.verb})</span>
+                <span>${q.after}</span>
+              </div>
+            </div>
+
+            <button
+              onclick="handleToggleHint('${ex.id}', ${qIdx})"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition active:scale-95 shrink-0 ${
+                isHintOpen(ex.id, qIdx)
+                  ? 'bg-amber-100 border-amber-300 text-amber-900'
+                  : 'bg-amber-50/80 hover:bg-amber-100 border-amber-200/80 text-amber-800'
+              }"
+            >
+              <span>💡</span>
+              <span>${isHintOpen(ex.id, qIdx) ? 'Hide Hint' : 'Hint'}</span>
+            </button>
+          </div>
+
+          ${isHintOpen(ex.id, qIdx) ? `
+            <div class="mb-3 rounded-xl bg-amber-50 border border-amber-200/90 px-3.5 py-2.5 text-xs sm:text-sm text-amber-950 fade-in">
+              <strong class="font-bold">Hint:</strong> ${q.hint}
+            </div>
+          ` : ''}
+
+          ${!isFinal ? `
+            <div class="flex flex-wrap items-center gap-2.5 mt-2">
+              <button
+                onclick="checkTypedAnswer('${ex.id}', ${qIdx})"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r ${ex.gradient} text-white font-bold text-xs sm:text-sm shadow-sm hover:opacity-95 transition active:scale-95"
+              >
+                Check Answer
+              </button>
+              ${hasWrongAttempt ? `
+                <span class="text-xs sm:text-sm font-semibold text-rose-600">Not quite — try again or peek at the answer!</span>
+                <button
+                  onclick="revealTypedAnswer('${ex.id}', ${qIdx})"
+                  class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs transition active:scale-95"
+                >
+                  Show Answer
+                </button>
+              ` : ''}
+            </div>
+          ` : `
+            <div class="mt-3 rounded-xl p-3.5 text-xs sm:text-sm fade-in ${rec.isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+              <strong>${rec.isCorrect ? '✅ Awesome!' : `👀 Answer: ${q.answers[0]}`}</strong> — ${q.explanation}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderExercise() {
+      const ex = EXERCISES[state.activeExIndex];
+      const stats = getExerciseStats(ex);
+      const container = document.getElementById('exercise-container');
+
+      // Optional Word Bank for Exercise 6
+      let wordBankHtml = '';
+      if (ex.type === 'story') {
+        const bankWords = [
+          'rides', 'happened', 'had already taken', 'was looking', 'is painting',
+          'have been working', 'have never seen', "haven't finished", 'will dry', 'is going to show'
+        ];
+        // Deterministic shuffle so it's not in exact 1-10 order
+        const shuffled = [
+          bankWords[4], bankWords[1], bankWords[7], bankWords[0], bankWords[8],
+          bankWords[2], bankWords[9], bankWords[5], bankWords[3], bankWords[6]
+        ];
+
+        wordBankHtml = `
+          <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">🧰</span>
+                <div>
+                  <h3 class="font-display font-bold text-sm sm:text-base text-slate-900">Word Bank Mode</h3>
+                  <p class="text-xs text-slate-500">Turn this on if you want clickable answer chips to help you!</p>
+                </div>
+              </div>
+              <button
+                onclick="toggleWordBank()"
+                class="px-4 py-2 rounded-xl text-xs font-bold border transition active:scale-95 ${
+                  state.wordBankMode
+                    ? 'bg-indigo-600 text-white border-transparent shadow-sm'
+                    : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
+                }"
+              >
+                ${state.wordBankMode ? 'Hide Word Bank' : 'Show Word Bank'}
+              </button>
+            </div>
+            ${state.wordBankMode ? `
+              <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 fade-in">
+                ${shuffled.map((w) => `
+                  <button
+                    onclick="fillFromWordBank('${ex.id}', &quot;${w}&quot;)"
+                    class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold transition active:scale-95"
+                  >
+                    ${w}
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // Render all 10 question cards
+      const cardsHtml = ex.questions.map((q, idx) => {
+        if (ex.type === 'mcq') return renderMcqCard(ex, q, idx);
+        if (ex.type === 'fix') return renderFixCard(ex, q, idx);
+        return renderInputCard(ex, q, idx);
+      }).join('');
+
+      // Celebration banner if finished with 8+
+      let celebrationHtml = '';
+      if (stats.answered === stats.total) {
+        const isGreat = stats.correct >= 8;
+        celebrationHtml = `
+          <div class="rounded-3xl p-6 text-white shadow-lg bg-gradient-to-r ${isGreat ? 'from-emerald-500 via-teal-500 to-cyan-500' : 'from-indigo-600 to-purple-600'} flex flex-col sm:flex-row items-center justify-between gap-4 fade-in">
+            <div class="flex items-center gap-4">
+              <div class="text-4xl">${isGreat ? '🎉' : '💪'}</div>
+              <div>
+                <h3 class="font-display font-extrabold text-xl">
+                  ${isGreat ? 'Amazing work! Exercise Complete!' : 'Exercise Complete!'}
+                </h3>
+                <p class="text-white/90 text-sm">
+                  You scored <strong>${stats.correct} out of ${stats.total}</strong> on ${ex.shortTitle}. ${isGreat ? 'You are a B1 Tense Pro!' : 'Review the explanations and try again anytime!'}
+                </p>
+              </div>
+            </div>
+            ${state.activeExIndex < EXERCISES.length - 1 ? `
+              <button
+                onclick="switchExercise(${state.activeExIndex + 1})"
+                class="px-5 py-3 rounded-2xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-50 transition active:scale-95 shrink-0"
+              >
+                Next Exercise →
+              </button>
+            ` : `
+              <button
+                onclick="switchExercise(0)"
+                class="px-5 py-3 rounded-2xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-50 transition active:scale-95 shrink-0"
+              >
+                Back to Exercise 1
+              </button>
+            `}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <!-- Exercise Header Card -->
+          <div class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 mb-2">
+                ${ex.icon} Exercise ${ex.num} of 6
+              </span>
+              <h2 class="font-display font-extrabold text-xl sm:text-3xl text-slate-900">${ex.title}</h2>
+              <p class="text-sm text-slate-600 mt-1">${ex.subtitle}</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="px-4 py-2 rounded-2xl bg-white border border-slate-200 font-display font-bold text-sm text-slate-800 shadow-sm">
+                Score: <span class="text-indigo-600">${stats.correct}</span> / ${stats.total}
+              </div>
+              <button
+                onclick="resetCurrentExercise('${ex.id}')"
+                class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition active:scale-95"
+              >
+                Reset Exercise
+              </button>
+            </div>
+          </div>
+
+          ${wordBankHtml}
+
+          <!-- Questions -->
+          <div class="space-y-4">
+            ${cardsHtml}
+          </div>
+
+          <!-- Celebration / Score Summary Footer -->
+          ${celebrationHtml}
+
+          <div class="glass-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Exercise ${ex.num} Summary</div>
+              <div class="font-display font-extrabold text-lg text-slate-900">
+                ${stats.answered} / ${stats.total} Answered • <span class="text-emerald-600">${stats.correct} Correct</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button
+                onclick="resetCurrentExercise('${ex.id}')"
+                class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition active:scale-95"
+              >
+                🔄 Reset Exercise
+              </button>
+              ${state.activeExIndex < EXERCISES.length - 1 ? `
+                <button
+                  onclick="switchExercise(${state.activeExIndex + 1})"
+                  class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-md shadow-indigo-200 transition active:scale-95"
+                >
+                  Next Exercise →
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCheatSheet() {
+      const body = document.getElementById('cheatsheet-body');
+      body.innerHTML = CHEAT_SHEET_DATA.map((t) => `
+        <div class="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-extrabold text-base text-slate-900">${t.name}</h3>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${t.badge}">B1</span>
+          </div>
+          <div>
+            <code class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg inline-block">${t.formula}</code>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${t.use}</p>
+          <p class="text-xs text-slate-800"><strong class="text-indigo-700">Markers:</strong> ${t.markers}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderHeaderStats();
+      renderTabs();
+      renderExercise();
+    }
+
+    // =========================================================================
+    // 7. MODALS & INITIALIZATION
+    // =========================================================================
+    const cheatModal = document.getElementById('cheatsheet-modal');
+    const resetModal = document.getElementById('reset-modal');
+
+    document.getElementById('btn-open-cheatsheet').addEventListener('click', () => cheatModal.classList.remove('hidden'));
+    document.getElementById('btn-close-cheatsheet').addEventListener('click', () => cheatModal.classList.add('hidden'));
+    document.getElementById('cheatsheet-backdrop').addEventListener('click', () => cheatModal.classList.add('hidden'));
+
+    document.getElementById('btn-open-reset-all').addEventListener('click', () => resetModal.classList.remove('hidden'));
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => resetModal.classList.add('hidden'));
+    document.getElementById('reset-backdrop').addEventListener('click', () => resetModal.classList.add('hidden'));
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      state = {
+        activeExIndex: 0,
+        answers: {},
+        hints: {},
+        wordBankMode: false,
+        celebrated: {}
+      };
+      saveState();
+      resetModal.classList.add('hidden');
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        cheatModal.classList.add('hidden');
+        resetModal.classList.add('hidden');
+      }
+    });
+
+    loadState();
+    renderCheatSheet();
+    renderAll();
+  </script>
+</body>
+</html>
